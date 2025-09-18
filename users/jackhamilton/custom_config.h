@@ -6,25 +6,25 @@
 #pragma once
 
 #define MIRYOKU_LAYER_BASE \
-KC_0,              KC_1,              KC_2,              KC_3,              KC_4,              KC_5,              KC_6,              KC_7,              KC_8,              KC_9,              U_NA,                 U_NA,\
+KC_0,              KC_1,              KC_2,              KC_3,              KC_4,              KC_5,              KC_6,              KC_7,              KC_8,              KC_9,              TD(U_TD_U_TAP),     TD(U_TD_U_TAP),\
 LSFT_T(KC_TAB),    KC_Q,              KC_W,              KC_F,              KC_P,              KC_B,              KC_J,              KC_L,              KC_U,              KC_Y,              KC_QUOT,              U_NA,\
 KC_TAB,            LGUI_T(KC_A),      LALT_T(KC_R),      LCTL_T(KC_S),      LSFT_T(KC_T),      KC_G,              KC_M,              LSFT_T(KC_N),      LCTL_T(KC_E),      LALT_T(KC_I),      LGUI_T(KC_O),         U_NA,\
 KC_CAPS,           LT(U_BUTTON,KC_Z), ALGR_T(KC_X),      KC_C,              KC_D,              KC_V, U_NA, U_NA,  KC_K,              KC_H,              KC_COMM,           ALGR_T(KC_DOT),    LT(U_BUTTON,KC_SLSH), U_NA,\
-LT(U_MEDIA,KC_ESC),LT(U_NAV,KC_SPC),  KC_TAB,            LT(U_SYM,KC_ENT),  LT(U_NUM,KC_BSPC), LT(U_FUN,KC_DEL)
+LT(U_MEDIA,KC_ESC),LT(U_NAV,KC_SPC),  KC_LSFT,           LT(U_SYM,KC_ENT),  LT(U_NUM,KC_BSPC), LT(U_FUN,KC_DEL)
 
 #define MIRYOKU_LAYER_EXTRA \
 KC_0,              KC_1,              KC_2,              KC_3,              KC_4,              KC_5,              KC_6,              KC_7,              KC_8,              KC_9,              U_NA,                 U_NA,\
 LSFT_T(KC_TAB),    KC_Q,              KC_W,              KC_E,              KC_R,              KC_T,              KC_Y,              KC_U,              KC_I,              KC_O,              KC_P,                 U_NA,\
 KC_TAB,            LGUI_T(KC_A),      LALT_T(KC_S),      LCTL_T(KC_D),      LSFT_T(KC_F),      KC_G,              KC_H,              LSFT_T(KC_J),      LCTL_T(KC_K),      LALT_T(KC_L),      LGUI_T(KC_QUOT),      U_NA,\
 KC_CAPS,           LT(U_BUTTON,KC_Z), ALGR_T(KC_X),      KC_C,              KC_V,              KC_B, U_NA, U_NA,  KC_N,              KC_M,              KC_COMM,           ALGR_T(KC_DOT),    LT(U_BUTTON,KC_SLSH), U_NA,\
-LT(U_MEDIA,KC_ESC),LT(U_NAV,KC_SPC),  KC_TAB,            LT(U_SYM,KC_ENT),  LT(U_NUM,KC_BSPC), LT(U_FUN,KC_DEL)
+LT(U_MEDIA,KC_ESC),LT(U_NAV,KC_SPC),  KC_LSFT,           LT(U_SYM,KC_ENT),  LT(U_NUM,KC_BSPC), LT(U_FUN,KC_DEL)
 
 #define MIRYOKU_LAYER_TAP \
-KC_0,              KC_1,              KC_2,              KC_3,              KC_4,              KC_5,              KC_6,              KC_7,              KC_8,              KC_9,              U_NA,                 U_NA,\
-LSFT_T(KC_TAB),    KC_Q,              KC_W,              KC_E,              KC_R,              KC_T,              KC_Y,              KC_U,              KC_I,              KC_O,              KC_P,                 U_NA,\
+KC_0,              KC_1,              KC_2,              KC_3,              KC_4,              KC_5,              KC_6,              KC_7,              KC_8,              KC_9,              TD(U_TD_U_BASE),      TD(U_TD_U_BASE),\
+KC_LSFT,           KC_Q,              KC_W,              KC_E,              KC_R,              KC_T,              KC_Y,              KC_U,              KC_I,              KC_O,              KC_P,                 U_NA,\
 KC_TAB,            KC_A,              KC_S,              KC_D,              KC_F,              KC_G,              KC_H,              KC_J,              KC_K,              KC_L,              KC_QUOT,              U_NA,\
-KC_CAPS,           KC_Z,              KC_X,              KC_C,              KC_V,              KC_B, U_NA, U_NA,  KC_N,              KC_M,              KC_COMM,           KC_DOT,            KC_SLSH,              U_NA,\
-LT(U_NUM,KC_ESC),  LT(U_FUN,KC_SPC),  KC_TAB,            KC_LALT,           LT(U_NUM,KC_BSPC), LT(U_FUN,KC_DEL)
+KC_LCTL,           KC_Z,              KC_X,              KC_C,              KC_V,              KC_B, U_NA, U_NA,  KC_N,              KC_M,              KC_COMM,           KC_DOT,            KC_SLSH,              U_NA,\
+KC_ESC,            KC_SPC,            KC_LSFT,           KC_ENT,            LT(U_NUM,KC_BSPC), LT(U_FUN,KC_DEL)
 
 #define MIRYOKU_LAYER_BUTTON \
 KC_0,              KC_1,              KC_2,              KC_3,              KC_4,              KC_5,              KC_6,              KC_7,              KC_8,              KC_9,              U_NA,                 U_NA,\
@@ -37,7 +37,7 @@ KC_BTN3,           KC_BTN1,           KC_BTN2,           KC_BTN2,           KC_B
 KC_0,              KC_1,              KC_2,              KC_3,              KC_4,              KC_5,              KC_6,              KC_7,              KC_8,              KC_9,              U_NA,                 U_NA,\
 LSFT_T(KC_TAB),    TD(U_TD_BOOT),     TD(U_TD_U_TAP),    TD(U_TD_U_EXTRA),  TD(U_TD_U_BASE),   U_NA,              U_RDO,             U_PST,             U_CPY,             U_CUT,             U_UND,                U_NA,\
 KC_TAB,            KC_LGUI,           KC_LALT,           KC_LCTL,           KC_LSFT,           U_NA,              KC_LEFT,           KC_DOWN,           KC_UP,             KC_RGHT,           CW_TOGG,              U_NA,\
-KC_CAPS,           U_NA,              KC_ALGR,           TD(U_TD_U_NUM),    TD(U_TD_U_NAV),    U_NA, U_NA, U_NA,  KC_HOME,           KC_PGDN,           KC_PGUP,           KC_END,            KC_INS,               U_NA,\
+KC_CAPS,           U_NA,              KC_ALGR,           TD(U_TD_U_NUM),    TD(U_TD_U_NAV),    U_NA, U_NA, U_NA,  KC_HOME,           KC_PGDN,           KC_PGUP,           KC_MS_D,           KC_BTN1,               U_NA,\
 U_NA,              U_NA,              U_NA,              KC_ENT,            KC_BSPC,           KC_DEL
 
 #define MIRYOKU_LAYER_MEDIA \

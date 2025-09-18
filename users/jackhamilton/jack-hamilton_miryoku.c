@@ -60,33 +60,6 @@ const key_override_t capsword_key_override = ko_make_basic(MOD_MASK_SHIFT, CW_TO
 
 const key_override_t **key_overrides = (const key_override_t *[]){&capsword_key_override, NULL};
 
-// JACK HAMILTON CUSTOMIZATION LAYER
-//const rgblight_segment_t PROGMEM my_capslock_layer[] = RGBLIGHT_LAYER_SEGMENTS(
-//    {19, 3, HSV_RED},       // Light 4 LEDs, starting with LED 6
-//    {40, 3, HSV_RED}       // Light 4 LEDs, starting with LED 12
-//);
-//// Light LEDs 9 & 10 in cyan when keyboard layer 1 is active
-//const rgblight_segment_t PROGMEM my_colemak_layer[] = RGBLIGHT_LAYER_SEGMENTS(
-//    {1, 18, HSV_CYAN},
-//    {22, 18, HSV_CYAN}
-//);
-//// Light LEDs 11 & 12 in purple when keyboard layer 2 is active
-//const rgblight_segment_t PROGMEM my_qwerty_layer[] = RGBLIGHT_LAYER_SEGMENTS(
-//    {1, 18, HSV_YELLOW},
-//    {22, 18, HSV_YELLOW}
-//);
-//
-//const rgblight_segment_t* const PROGMEM my_rgb_layers[] = RGBLIGHT_LAYERS_LIST(
-//    my_capslock_layer,
-//    my_colemak_layer,    // Overrides caps lock layer
-//    my_qwerty_layer    // Overrides other layers
-//);
-//
-//void keyboard_post_init_user(void) {
-//    // Enable the LED layers
-//    rgblight_layers = my_rgb_layers;
-//}
-
 struct os_keybind {
     int keycode;
     char* macBind;
@@ -175,6 +148,80 @@ bool achordion_chord(uint16_t tap_hold_keycode,
 }
 
 enum layers { BASE, EXTRA, TAP, BUTTON, NAV, /* MOUSE, */MEDIA, NUM, SYM, FUN };
+
+#ifdef RGB_MATRIX_ENABLE
+#define COLEMAK 1
+#define QWERTY 2
+#define GAMING 4
+void configureLighting(uint8_t led_min, uint8_t led_max, bool caps, uint8_t layer) {
+    for (uint8_t row = 0; row < MATRIX_ROWS; ++row) {
+        for (uint8_t col = 0; col < MATRIX_COLS; ++col) {
+            uint8_t index = g_led_config.matrix_co[row][col];
+            if (index >= led_min && index < led_max && index != NO_LED) {
+                if (caps == true) {
+                    uint8_t keycode = keymap_key_to_keycode(layer, (keypos_t){col,row});
+                    if (keycode >= KC_A && keycode <= KC_Z) {
+                        rgb_matrix_set_color(index, RGB_RED);
+                    }
+                } else {
+                    uint8_t rowMedian = MATRIX_ROWS / 2;
+                    switch (get_highest_layer(layer_state)) {
+                        case MEDIA:
+                            if (row >= rowMedian) {
+                                rgb_matrix_set_color(index, RGB_DIMCYAN);
+                            }
+                            break;
+                        case NAV:
+                            if (row >= rowMedian) {
+                                rgb_matrix_set_color(index, RGB_DIMAZURE);
+                            }
+                            break;
+                        case SYM:
+                            if (row < rowMedian) {
+                                rgb_matrix_set_color(index, RGB_DIMWHITE);
+                            }
+                            break;
+                        case NUM:
+                            if (row < rowMedian) {
+                                rgb_matrix_set_color(index, RGB_MAGENTA);
+                            }
+                            break;
+                        case FUN:
+                            if (row < rowMedian) {
+                                rgb_matrix_set_color(index, RGB_PURPLE);
+                            }
+                            break;
+                        default:
+                            switch (tapDanceLayer) {
+                                case COLEMAK:
+                                    break;
+                                case QWERTY:
+                                    rgb_matrix_set_color(index, RGB_SPRINGGREEN);
+                                    break;
+                                case GAMING:
+                                    rgb_matrix_set_color(index, RGB_GREEN);
+                                    break;
+                                default:
+                                    break;
+                            }
+                    }
+                }
+            }
+        }
+    }
+}
+
+bool rgb_matrix_indicators_advanced_user(uint8_t led_min, uint8_t led_max) {
+    if (host_keyboard_led_state().caps_lock || is_caps_word_on()) {
+        configureLighting(led_min, led_max, true, 0);
+    } else {
+        uint8_t layer = get_highest_layer(layer_state);
+        configureLighting(led_min, led_max, false, layer);
+    }
+    return false;
+    return false;
+}
+#endif
 
 #ifdef RGBLIGHT_ENABLE
 #define COLEMAK 1
